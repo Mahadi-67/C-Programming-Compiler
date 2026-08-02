@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Programming Compiler</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>C Programming Compiler</h1>
+
+    <textarea id="codeInput" placeholder="Write your C code here..."></textarea>
+
+    <button onclick="analyzeCode()">
+        Analyze Code
+    </button>
+
+    <button onclick="clearAll()">
+        Clear
+    </button>
+
+    <!-- Token Table -->
+    <div class="box">
+        <h2>Tokens</h2>
+
+        <table id="tokenTable">
+            <thead>
+                <tr>
+                    <th>SL</th>
+                    <th>Token Type</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+
+            <tbody id="tokens"></tbody>
+        </table>
+    </div>
+
+    <!-- Parser Result -->
+    <div class="box">
+        <h2>Parser Result</h2>
+        <pre id="parserResult"></pre>
+    </div>
+
+    <!-- Parse Tree -->
+    <div class="box">
+        <h2>Parse Tree</h2>
+        <pre id="parseTree"></pre>
+    </div>
+
+    <!-- Symbol Table -->
+    <div class="box">
+        <h2>Symbol Table</h2>
+
+        <table id="symbolTableView">
+            <thead>
+                <tr>
+                    <th>SL</th>
+                    <th>Name</th>
+                    <th>Data Type</th>
+                    <th>Initial Value</th>
+                </tr>
+            </thead>
+
+            <tbody id="symbolTable"></tbody>
+        </table>
+    </div>
+
+    <!-- Compiler Statistics -->
+    <div class="box">
+        <h2>Compiler Statistics</h2>
+    
+        <table id="statsTable">
+            <tr>
+                <td>Total Lines</td>
+                <td id="totalLines">0</td>
+            </tr>
+    
+            <tr>
+                <td>Total Tokens</td>
+                <td id="totalTokens">0</td>
+            </tr>
+    
+            <tr>
+                <td>Keywords</td>
+                <td id="totalKeywords">0</td>
+            </tr>
+    
+            <tr>
+                <td>Identifiers</td>
+                <td id="totalIdentifiers">0</td>
+            </tr>
+    
+            <tr>
+                <td>Numbers</td>
+                <td id="totalNumbers">0</td>
+            </tr>
+    
+            <tr>
+                <td>Errors</td>
+                <td id="totalErrors">0</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Errors -->
+    <div class="box">
+        <h2>Errors</h2>
+        <pre id="errors"></pre>
+    </div>
+
+    <div class="box">
+        <h2>Intermediate Code (TAC)</h2>  
+        <pre id="tacCode"></pre>
+        </div>
+
+        <div class="box">
+            <h2>Optimized Code</h2>
+            <pre id="optimizedCode"></pre>
+            </div>
+
+</div>
+
+<script src="lexer.js"></script>
+<script src="parser.js"></script>
+<script src="parseTree.js"></script>
+<script src="symbolTable.js"></script>
+<script src="semantic.js"></script>
+<script src="tac.js"></script>
+<script src="optimizer.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
